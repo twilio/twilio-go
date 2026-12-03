@@ -24,4 +24,14 @@ type CardAction struct {
 	Code          string          `json:"code,omitempty"`
 	WebviewSize   WebviewSizeType `json:"webview_size,omitempty"`
 	DigitableLine string          `json:"digitable_line,omitempty"`
+	Latitude      string          `json:"latitude,omitempty"`
+	Longitude     string          `json:"longitude,omitempty"`
+	Label         string          `json:"label,omitempty"`
+	// RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+	StartTime string `json:"startTime,omitempty"`
+	// RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+	EndTime          string `json:"endTime,omitempty"`
+	EventTitle       string `json:"eventTitle,omitempty"`
+	EventDescription string `json:"eventDescription,omitempty"`
+	FallbackURL      string `json:"fallbackURL,omitempty"`
 }

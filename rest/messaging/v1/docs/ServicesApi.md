@@ -170,6 +170,8 @@ Other parameters are passed through a pointer to a ListServiceParams struct
 Name | Type | Description
 ------------- | ------------- | -------------
 **PageSize** | **int** | How many resources to return in each list page. The default is 50, and the maximum is 1000.
+**FriendlyNameQuery** | **string** | Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+**SenderSidQuery** | **string** | Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
 **Limit** | **int** | Max number of records to return.
 
 ### Return type

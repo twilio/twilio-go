@@ -52,6 +52,7 @@ Name | Type | Description
 **EnableSnaClientToken** | **bool** | An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification.
 **RiskCheck** | [**string**](string.md) | 
 **Tags** | **string** | A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**
+**RiskTelemetryId** | **string** | The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**
 
 ### Return type
 

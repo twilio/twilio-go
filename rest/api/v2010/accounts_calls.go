@@ -74,6 +74,8 @@ type CreateCallParams struct {
 	Trim *string `json:"Trim,omitempty"`
 	// The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
 	CallerId *string `json:"CallerId,omitempty"`
+	// The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
+	CallerDisplayName *string `json:"CallerDisplayName,omitempty"`
 	// The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
 	MachineDetectionSpeechThreshold *int `json:"MachineDetectionSpeechThreshold,omitempty"`
 	// The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
@@ -198,6 +200,10 @@ func (params *CreateCallParams) SetTrim(Trim string) *CreateCallParams {
 }
 func (params *CreateCallParams) SetCallerId(CallerId string) *CreateCallParams {
 	params.CallerId = &CallerId
+	return params
+}
+func (params *CreateCallParams) SetCallerDisplayName(CallerDisplayName string) *CreateCallParams {
+	params.CallerDisplayName = &CallerDisplayName
 	return params
 }
 func (params *CreateCallParams) SetMachineDetectionSpeechThreshold(MachineDetectionSpeechThreshold int) *CreateCallParams {
@@ -349,6 +355,9 @@ func (c *ApiService) CreateCall(params *CreateCallParams) (*ApiV2010Call, error)
 	if params != nil && params.CallerId != nil {
 		data.Set("CallerId", *params.CallerId)
 	}
+	if params != nil && params.CallerDisplayName != nil {
+		data.Set("CallerDisplayName", *params.CallerDisplayName)
+	}
 	if params != nil && params.MachineDetectionSpeechThreshold != nil {
 		data.Set("MachineDetectionSpeechThreshold", fmt.Sprint(*params.MachineDetectionSpeechThreshold))
 	}
@@ -496,6 +505,9 @@ func (c *ApiService) CreateCallWithMetadata(params *CreateCallParams) (*metadata
 	}
 	if params != nil && params.CallerId != nil {
 		data.Set("CallerId", *params.CallerId)
+	}
+	if params != nil && params.CallerDisplayName != nil {
+		data.Set("CallerDisplayName", *params.CallerDisplayName)
 	}
 	if params != nil && params.MachineDetectionSpeechThreshold != nil {
 		data.Set("MachineDetectionSpeechThreshold", fmt.Sprint(*params.MachineDetectionSpeechThreshold))

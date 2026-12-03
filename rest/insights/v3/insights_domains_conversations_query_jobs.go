@@ -119,6 +119,62 @@ func (c *ApiService) CreateQueryJobWithMetadata(params *CreateQueryJobParams) (*
 	return metadataWrapper, nil
 }
 
+// Request cancellation of a PENDING or RUNNING asynchronous query operation. Returns 200 OK with the operation's current status. The client should poll the status endpoint to confirm the terminal CANCELLED state.
+func (c *ApiService) DeleteQueryJob(OperationId string) (*QueryJobStatusResponse, error) {
+	path := "/v3/InsightsDomains/Conversations/QueryJobs/{operationId}"
+	path = strings.Replace(path, "{"+"operationId"+"}", OperationId, -1)
+
+	data := url.Values{}
+	headers := map[string]interface{}{
+		"Content-Type": "application/x-www-form-urlencoded",
+	}
+
+	resp, err := c.requestHandler.Delete(c.baseURL+path, data, headers, c.apiVersion)
+	if err != nil {
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+
+	ps := &QueryJobStatusResponse{}
+	if err := json.NewDecoder(resp.Body).Decode(ps); err != nil {
+		return nil, err
+	}
+
+	return ps, err
+}
+
+// DeleteQueryJobWithMetadata returns response with metadata like status code and response headers
+func (c *ApiService) DeleteQueryJobWithMetadata(OperationId string) (*metadata.ResourceMetadata[QueryJobStatusResponse], error) {
+	path := "/v3/InsightsDomains/Conversations/QueryJobs/{operationId}"
+	path = strings.Replace(path, "{"+"operationId"+"}", OperationId, -1)
+
+	data := url.Values{}
+	headers := map[string]interface{}{
+		"Content-Type": "application/x-www-form-urlencoded",
+	}
+
+	resp, err := c.requestHandler.Delete(c.baseURL+path, data, headers, c.apiVersion)
+	if err != nil {
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+
+	ps := &QueryJobStatusResponse{}
+	if err := json.NewDecoder(resp.Body).Decode(ps); err != nil {
+		return nil, err
+	}
+
+	metadataWrapper := metadata.NewResourceMetadata[QueryJobStatusResponse](
+		*ps,             // The resource object
+		resp.StatusCode, // HTTP status code
+		resp.Header,     // HTTP headers
+	)
+
+	return metadataWrapper, nil
+}
+
 // Poll the operation status. When status is COMPLETED, the response includes query results inline. When FAILED, the response includes error details conforming to the OperationError schema.
 func (c *ApiService) FetchQueryJobStatus(OperationId string) (*QueryJobStatusResponse, error) {
 	path := "/v3/InsightsDomains/Conversations/QueryJobs/{operationId}"

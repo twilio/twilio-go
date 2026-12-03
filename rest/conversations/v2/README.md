@@ -48,6 +48,10 @@ Class | Method | HTTP request | Description
 *ConversationsCommunicationsApi* | [**CreateCommunicationInConversation**](docs/ConversationsCommunicationsApi.md#createcommunicationinconversation) | **Post** /v2/Conversations/{ConversationId}/Communications | Create Communication
 *ConversationsCommunicationsApi* | [**FetchCommunication**](docs/ConversationsCommunicationsApi.md#fetchcommunication) | **Get** /v2/Conversations/{ConversationId}/Communications/{id} | Fetch Communication
 *ConversationsCommunicationsApi* | [**ListCommunicationByConversation**](docs/ConversationsCommunicationsApi.md#listcommunicationbyconversation) | **Get** /v2/Conversations/{ConversationId}/Communications | List Communications
+*ConversationsContextsApi* | [**CreateContextInConversation**](docs/ConversationsContextsApi.md#createcontextinconversation) | **Post** /v2/Conversations/{conversationId}/Contexts | Create Context
+*ConversationsContextsApi* | [**DeleteContext**](docs/ConversationsContextsApi.md#deletecontext) | **Delete** /v2/Conversations/{conversationId}/Contexts/{contextId} | Delete Context
+*ConversationsContextsApi* | [**FetchContext**](docs/ConversationsContextsApi.md#fetchcontext) | **Get** /v2/Conversations/{conversationId}/Contexts/{contextId} | Fetch Context
+*ConversationsContextsApi* | [**ListContextByConversation**](docs/ConversationsContextsApi.md#listcontextbyconversation) | **Get** /v2/Conversations/{conversationId}/Contexts | List Contexts
 *ConversationsParticipantsApi* | [**CreateParticipantInConversation**](docs/ConversationsParticipantsApi.md#createparticipantinconversation) | **Post** /v2/Conversations/{ConversationId}/Participants | Create Participant
 *ConversationsParticipantsApi* | [**FetchParticipant**](docs/ConversationsParticipantsApi.md#fetchparticipant) | **Get** /v2/Conversations/{ConversationId}/Participants/{id} | Fetch Participant
 *ConversationsParticipantsApi* | [**ListParticipantByConversation**](docs/ConversationsParticipantsApi.md#listparticipantbyconversation) | **Get** /v2/Conversations/{ConversationId}/Participants | List Participants
@@ -64,6 +68,7 @@ Class | Method | HTTP request | Description
  - [ConversationsV2SendChannel](docs/ConversationsV2SendChannel.md)
  - [CreateConfigurationResponse](docs/CreateConfigurationResponse.md)
  - [ContentText](docs/ContentText.md)
+ - [ConversationsV2Context](docs/ConversationsV2Context.md)
  - [CreateConversationWithConfigRequestParticipants](docs/CreateConversationWithConfigRequestParticipants.md)
  - [ConversationsV2AgentConnectHandler](docs/ConversationsV2AgentConnectHandler.md)
  - [ConversationsV2SendMessagePayload](docs/ConversationsV2SendMessagePayload.md)
@@ -79,6 +84,7 @@ Class | Method | HTTP request | Description
  - [ConversationsV2CapabilityList](docs/ConversationsV2CapabilityList.md)
  - [ConversationsV2StartConversationConfiguration](docs/ConversationsV2StartConversationConfiguration.md)
  - [ConversationsV2UpdateImportRequest](docs/ConversationsV2UpdateImportRequest.md)
+ - [ListContextByConversationResponse](docs/ListContextByConversationResponse.md)
  - [ConversationsV2ConversationGroupingType](docs/ConversationsV2ConversationGroupingType.md)
  - [ConversationsV2CreateCapabilityRequest](docs/ConversationsV2CreateCapabilityRequest.md)
  - [ConversationsV2Channel](docs/ConversationsV2Channel.md)
@@ -100,11 +106,13 @@ Class | Method | HTTP request | Description
  - [UpdateConfigurationRequestChannelSettingsValue](docs/UpdateConfigurationRequestChannelSettingsValue.md)
  - [ConversationsV2Participant](docs/ConversationsV2Participant.md)
  - [ListCommunicationByConversationResponse](docs/ListCommunicationByConversationResponse.md)
+ - [ListContextByConversationResponseContexts](docs/ListContextByConversationResponseContexts.md)
  - [ListConversationByAccountResponse](docs/ListConversationByAccountResponse.md)
  - [ConversationsV2ContentTranscriptionTranscriptionWords](docs/ConversationsV2ContentTranscriptionTranscriptionWords.md)
  - [CreateCommunicationInConversationRequestRecipients](docs/CreateCommunicationInConversationRequestRecipients.md)
  - [ConversationsV2ImportOutcomeStatus](docs/ConversationsV2ImportOutcomeStatus.md)
  - [CreateConfigurationRequest](docs/CreateConfigurationRequest.md)
+ - [CreateContextInConversationRequest](docs/CreateContextInConversationRequest.md)
  - [ConversationsV2StartConversationAddress](docs/ConversationsV2StartConversationAddress.md)
  - [UpdateConfigurationRequest](docs/UpdateConfigurationRequest.md)
  - [ConversationsV2RecipientDeliveryStatus](docs/ConversationsV2RecipientDeliveryStatus.md)
@@ -121,6 +129,7 @@ Class | Method | HTTP request | Description
  - [PatchConfigurationRequest](docs/PatchConfigurationRequest.md)
  - [ListParticipantByConversationResponseMeta](docs/ListParticipantByConversationResponseMeta.md)
  - [CreateCommunicationInConversationRequestContent](docs/CreateCommunicationInConversationRequestContent.md)
+ - [ListContextByConversationResponseMeta](docs/ListContextByConversationResponseMeta.md)
  - [ListConversationByAccountResponseConversationsConfiguration](docs/ListConversationByAccountResponseConversationsConfiguration.md)
  - [ListConversationByAccountResponseMeta](docs/ListConversationByAccountResponseMeta.md)
  - [ConversationsV2ConversationStatus](docs/ConversationsV2ConversationStatus.md)
@@ -154,7 +163,9 @@ Class | Method | HTTP request | Description
  - [CreateConversationWithConfigRequestConfigurationChannelSettingsValue](docs/CreateConversationWithConfigRequestConfigurationChannelSettingsValue.md)
  - [ConversationWorkflow](docs/ConversationWorkflow.md)
  - [CreateConversationWithConfigRequest](docs/CreateConversationWithConfigRequest.md)
+ - [ConversationsV2ContextRequest](docs/ConversationsV2ContextRequest.md)
  - [ConversationsV2Import](docs/ConversationsV2Import.md)
+ - [CreateContextInConversationResponse](docs/CreateContextInConversationResponse.md)
  - [ConversationsV2ChannelSetting](docs/ConversationsV2ChannelSetting.md)
  - [ConversationsV2SendContent](docs/ConversationsV2SendContent.md)
  - [ConversationsV2RelaySettings](docs/ConversationsV2RelaySettings.md)

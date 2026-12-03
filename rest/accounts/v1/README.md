@@ -49,6 +49,8 @@ Class | Method | HTTP request | Description
 *CredentialsPublicKeysApi* | [**UpdateCredentialPublicKey**](docs/CredentialsPublicKeysApi.md#updatecredentialpublickey) | **Post** /v1/Credentials/PublicKeys/{Sid} | Modify the properties of a given Account
 *MessagingGeoPermissionsApi* | [**FetchMessagingGeopermissions**](docs/MessagingGeoPermissionsApi.md#fetchmessaginggeopermissions) | **Get** /v1/Messaging/GeoPermissions | 
 *MessagingGeoPermissionsApi* | [**UpdateMessagingGeopermissions**](docs/MessagingGeoPermissionsApi.md#updatemessaginggeopermissions) | **Patch** /v1/Messaging/GeoPermissions | 
+*MessagingSmsPumpingProtectionApi* | [**FetchMessagingSmsPumpingProtection**](docs/MessagingSmsPumpingProtectionApi.md#fetchmessagingsmspumpingprotection) | **Get** /v1/Messaging/SmsPumpingProtection | 
+*MessagingSmsPumpingProtectionApi* | [**UpdateMessagingSmsPumpingProtection**](docs/MessagingSmsPumpingProtectionApi.md#updatemessagingsmspumpingprotection) | **Post** /v1/Messaging/SmsPumpingProtection | 
 *SafeListNumbersApi* | [**CreateSafelist**](docs/SafeListNumbersApi.md#createsafelist) | **Post** /v1/SafeList/Numbers | Add a new phone number or phone number 1k prefix to SafeList.
 *SafeListNumbersApi* | [**DeleteSafelist**](docs/SafeListNumbersApi.md#deletesafelist) | **Delete** /v1/SafeList/Numbers | Remove a phone number or phone number 1k prefix from SafeList.
 *SafeListNumbersApi* | [**FetchSafelist**](docs/SafeListNumbersApi.md#fetchsafelist) | **Get** /v1/SafeList/Numbers | Check if a phone number or phone number 1k prefix exists in SafeList.
