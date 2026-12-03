@@ -43,6 +43,7 @@ Class | Method | HTTP request | Description
 *InsightsDomainsConversationsQueryApi* | [**CreateQueryResults**](docs/InsightsDomainsConversationsQueryApi.md#createqueryresults) | **Post** /v3/InsightsDomains/Conversations/Query | Execute a synchronous semantic query
 *InsightsDomainsConversationsQueryApi* | [**FetchQueryResults**](docs/InsightsDomainsConversationsQueryApi.md#fetchqueryresults) | **Get** /v3/InsightsDomains/Conversations/Query | Retrieve paginated query results
 *InsightsDomainsConversationsQueryJobsApi* | [**CreateQueryJob**](docs/InsightsDomainsConversationsQueryJobsApi.md#createqueryjob) | **Post** /v3/InsightsDomains/Conversations/QueryJobs | Submit an asynchronous query
+*InsightsDomainsConversationsQueryJobsApi* | [**DeleteQueryJob**](docs/InsightsDomainsConversationsQueryJobsApi.md#deletequeryjob) | **Delete** /v3/InsightsDomains/Conversations/QueryJobs/{operationId} | Cancel an asynchronous query
 *InsightsDomainsConversationsQueryJobsApi* | [**FetchQueryJobStatus**](docs/InsightsDomainsConversationsQueryJobsApi.md#fetchqueryjobstatus) | **Get** /v3/InsightsDomains/Conversations/QueryJobs/{operationId} | Retrieve asynchronous query status and results
 *InsightsDomainsConversationsQueryJobsApi* | [**ListQueryJobs**](docs/InsightsDomainsConversationsQueryJobsApi.md#listqueryjobs) | **Get** /v3/InsightsDomains/Conversations/QueryJobs | Retrieve a list of asynchronous queries
 *InsightsDomainsConversationsQueryJobsResultsApi* | [**FetchQueryJobResults**](docs/InsightsDomainsConversationsQueryJobsResultsApi.md#fetchqueryjobresults) | **Get** /v3/InsightsDomains/Conversations/QueryJobs/{operationId}/Results | Retrieve asynchronous query results
@@ -67,6 +68,7 @@ Class | Method | HTTP request | Description
  - [LongRunningOperationStatus](docs/LongRunningOperationStatus.md)
  - [PaginationMeta](docs/PaginationMeta.md)
  - [EntityMetadata](docs/EntityMetadata.md)
+ - [ChatResponse](docs/ChatResponse.md)
  - [MappingCategory](docs/MappingCategory.md)
  - [InsightsMetadataResponse](docs/InsightsMetadataResponse.md)
  - [CustomFieldMappingResponse](docs/CustomFieldMappingResponse.md)
@@ -74,6 +76,7 @@ Class | Method | HTTP request | Description
  - [InsightsMetadataResponseCubes](docs/InsightsMetadataResponseCubes.md)
  - [CustomFieldCapacity](docs/CustomFieldCapacity.md)
  - [OperationError](docs/OperationError.md)
+ - [InsightsQueryRequestProperties](docs/InsightsQueryRequestProperties.md)
  - [QueryDefinitionOrderBy](docs/QueryDefinitionOrderBy.md)
  - [CategoryCapacity](docs/CategoryCapacity.md)
  - [IntelligenceOperatorSourceUpdate](docs/IntelligenceOperatorSourceUpdate.md)
@@ -85,6 +88,21 @@ Class | Method | HTTP request | Description
 
 
 ## basic_apikey_or_accountsid
+
+- **Type**: HTTP basic authentication
+
+Example
+
+```golang
+auth := context.WithValue(context.Background(), sw.ContextBasicAuth, sw.BasicAuth{
+    UserName: "username",
+    Password: "password",
+})
+r, err := client.Service.Operation(auth, args)
+```
+
+
+## accountSid_authToken
 
 - **Type**: HTTP basic authentication
 

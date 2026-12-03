@@ -1425,6 +1425,7 @@ type VoiceDial struct {
 	// hangup_on_star: Hangup call on star press
 	// time_limit: Max time length
 	// caller_id: Caller ID to display
+	// caller_display_name: Display name to show in the SIP From header
 	// record: Record the call
 	// trim: Trim the recording
 	// recording_status_callback: Recording status callback URL
@@ -1447,6 +1448,7 @@ type VoiceDial struct {
 	HangupOnStar                  string
 	TimeLimit                     string
 	CallerId                      string
+	CallerDisplayName             string
 	Record                        string
 	Trim                          string
 	RecordingStatusCallback       string
@@ -1481,6 +1483,7 @@ func (m VoiceDial) GetAttr() (map[string]string, map[string]string) {
 		"HangupOnStar":                  m.HangupOnStar,
 		"TimeLimit":                     m.TimeLimit,
 		"CallerId":                      m.CallerId,
+		"CallerDisplayName":             m.CallerDisplayName,
 		"Record":                        m.Record,
 		"Trim":                          m.Trim,
 		"RecordingStatusCallback":       m.RecordingStatusCallback,
@@ -2183,6 +2186,7 @@ type VoiceConversationRelay struct {
 	// turn_detection: Whether turn detection should be used to decide when the caller has finished speaking. Defaults to false
 	// conversation_id: The ID of the Conversation
 	// conversation_configuration: The ID or the unique name of the Conversation configuration to be used
+	// turn_min_silence: Minimum duration of silence that indicates the end of a turn
 	// OptionalAttributes: additional attributes
 	Url                                 string
 	Language                            string
@@ -2223,6 +2227,7 @@ type VoiceConversationRelay struct {
 	TurnDetection                       string
 	ConversationId                      string
 	ConversationConfiguration           string
+	TurnMinSilence                      string
 	InnerElements                       []Element
 	OptionalAttributes                  map[string]string
 }
@@ -2276,11 +2281,36 @@ func (m VoiceConversationRelay) GetAttr() (map[string]string, map[string]string)
 		"TurnDetection":                       m.TurnDetection,
 		"ConversationId":                      m.ConversationId,
 		"ConversationConfiguration":           m.ConversationConfiguration,
+		"TurnMinSilence":                      m.TurnMinSilence,
 	}
 	return m.OptionalAttributes, paramsAttr
 }
 
 func (m VoiceConversationRelay) GetInnerElements() []Element {
+	return m.InnerElements
+}
+
+// VoiceFailover
+// <Failover> TwiML Noun
+type VoiceFailover struct {
+	// OptionalAttributes: additional attributes
+	InnerElements      []Element
+	OptionalAttributes map[string]string
+}
+
+func (m VoiceFailover) GetName() string {
+	return "Failover"
+}
+
+func (m VoiceFailover) GetText() string {
+	return ""
+}
+
+func (m VoiceFailover) GetAttr() (map[string]string, map[string]string) {
+	return m.OptionalAttributes, nil
+}
+
+func (m VoiceFailover) GetInnerElements() []Element {
 	return m.InnerElements
 }
 

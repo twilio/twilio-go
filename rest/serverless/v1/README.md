@@ -48,6 +48,7 @@ Class | Method | HTTP request | Description
 *ServicesBuildsApi* | [**FetchBuild**](docs/ServicesBuildsApi.md#fetchbuild) | **Get** /v1/Services/{ServiceSid}/Builds/{Sid} | Retrieve a specific Build resource.
 *ServicesBuildsApi* | [**ListBuild**](docs/ServicesBuildsApi.md#listbuild) | **Get** /v1/Services/{ServiceSid}/Builds | Retrieve a list of all Builds.
 *ServicesBuildsStatusApi* | [**FetchBuildStatus**](docs/ServicesBuildsStatusApi.md#fetchbuildstatus) | **Get** /v1/Services/{ServiceSid}/Builds/{Sid}/Status | Retrieve a specific Build resource.
+*ServicesBuildsStatusDetailsApi* | [**FetchBuildStatusDetails**](docs/ServicesBuildsStatusDetailsApi.md#fetchbuildstatusdetails) | **Get** /v1/Services/{ServiceSid}/Builds/{Sid}/StatusDetails | Retrieve the detailed status of a specific Build resource.
 *ServicesEnvironmentsApi* | [**CreateEnvironment**](docs/ServicesEnvironmentsApi.md#createenvironment) | **Post** /v1/Services/{ServiceSid}/Environments | Create a new environment.
 *ServicesEnvironmentsApi* | [**DeleteEnvironment**](docs/ServicesEnvironmentsApi.md#deleteenvironment) | **Delete** /v1/Services/{ServiceSid}/Environments/{Sid} | Delete a specific environment.
 *ServicesEnvironmentsApi* | [**FetchEnvironment**](docs/ServicesEnvironmentsApi.md#fetchenvironment) | **Get** /v1/Services/{ServiceSid}/Environments/{Sid} | Retrieve a specific environment.
@@ -93,6 +94,7 @@ Class | Method | HTTP request | Description
  - [ListDeploymentResponse](docs/ListDeploymentResponse.md)
  - [ServerlessV1Log](docs/ServerlessV1Log.md)
  - [ListAssetVersionResponse](docs/ListAssetVersionResponse.md)
+ - [ServerlessV1BuildStatusDetails](docs/ServerlessV1BuildStatusDetails.md)
  - [ListFunctionResponse](docs/ListFunctionResponse.md)
  - [ServerlessV1Deployment](docs/ServerlessV1Deployment.md)
  - [ListAssetResponse](docs/ListAssetResponse.md)

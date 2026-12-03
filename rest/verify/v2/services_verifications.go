@@ -63,6 +63,8 @@ type CreateVerificationParams struct {
 	RiskCheck *string `json:"RiskCheck,omitempty"`
 	// A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**
 	Tags *string `json:"Tags,omitempty"`
+	// The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**
+	RiskTelemetryId *string `json:"Risk.TelemetryId,omitempty"`
 }
 
 func (params *CreateVerificationParams) SetTo(To string) *CreateVerificationParams {
@@ -139,6 +141,10 @@ func (params *CreateVerificationParams) SetRiskCheck(RiskCheck string) *CreateVe
 }
 func (params *CreateVerificationParams) SetTags(Tags string) *CreateVerificationParams {
 	params.Tags = &Tags
+	return params
+}
+func (params *CreateVerificationParams) SetRiskTelemetryId(RiskTelemetryId string) *CreateVerificationParams {
+	params.RiskTelemetryId = &RiskTelemetryId
 	return params
 }
 
@@ -220,6 +226,9 @@ func (c *ApiService) CreateVerification(ServiceSid string, params *CreateVerific
 	}
 	if params != nil && params.Tags != nil {
 		data.Set("Tags", *params.Tags)
+	}
+	if params != nil && params.RiskTelemetryId != nil {
+		data.Set("Risk.TelemetryId", *params.RiskTelemetryId)
 	}
 
 	resp, err := c.requestHandler.Post(c.baseURL+path, data, headers, c.apiVersion)
@@ -315,6 +324,9 @@ func (c *ApiService) CreateVerificationWithMetadata(ServiceSid string, params *C
 	}
 	if params != nil && params.Tags != nil {
 		data.Set("Tags", *params.Tags)
+	}
+	if params != nil && params.RiskTelemetryId != nil {
+		data.Set("Risk.TelemetryId", *params.RiskTelemetryId)
 	}
 
 	resp, err := c.requestHandler.Post(c.baseURL+path, data, headers, c.apiVersion)

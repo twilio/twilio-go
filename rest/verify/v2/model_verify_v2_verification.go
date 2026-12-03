@@ -47,6 +47,8 @@ type VerifyV2Verification struct {
 	DateUpdated *time.Time `json:"date_updated,omitempty"`
 	// The set of fields used for a silent network auth (`sna`) verification. Contains a single field with the URL to be invoked to verify the phone number.
 	Sna *interface{} `json:"sna,omitempty"`
+	// The outcome of the device risk evaluation requested with `Risk.TelemetryId`. Can be: `allow`, `block`, `unavailable` (the risk engine could not be reached in time) or `error` (the risk engine returned an error). Whether a `block` is enforced depends on the service configuration: in log only mode it is recorded and the verification proceeds; when enforced, no verification is created and create returns a 403. Omitted when no evaluation was attempted, either because `Risk.TelemetryId` was not provided or because the account is not enabled for device risk evaluation.
+	RiskResponse *string `json:"risk_response,omitempty"`
 	// The absolute URL of the Verification resource.
 	Url *string `json:"url,omitempty"`
 }

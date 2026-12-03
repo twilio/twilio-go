@@ -14,7 +14,7 @@
 
 package openapi
 
-// AccountsV1MessagingSmsPumpingProtectionCountrySpecificProtectionLevel Required when protection_mode is \"advanced\". Object mapping protection levels to country arrays. Must contain all four keys (low, medium, high, disabled) with their respective country arrays. Must be omitted when protection_mode is \"basic\".
+// AccountsV1MessagingSmsPumpingProtectionCountrySpecificProtectionLevel Required when protection_mode is \"sms-pumping-protection\". Object mapping protection levels to country arrays. Must contain all four keys (low, medium, high, disabled) with their respective country arrays. Must be omitted when protection_mode is \"disabled\".
 type AccountsV1MessagingSmsPumpingProtectionCountrySpecificProtectionLevel struct {
 	// ISO 3166-1 alpha-2 country codes for low protection level
 	Low *[]string `json:"low,omitempty"`

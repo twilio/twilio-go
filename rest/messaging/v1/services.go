@@ -380,12 +380,24 @@ func (c *ApiService) FetchServiceWithMetadata(Sid string) (*metadata.ResourceMet
 type ListServiceParams struct {
 	// How many resources to return in each list page. The default is 50, and the maximum is 1000.
 	PageSize *int `json:"PageSize,omitempty"`
+	// Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+	FriendlyNameQuery *string `json:"FriendlyNameQuery,omitempty"`
+	// Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
+	SenderSidQuery *string `json:"SenderSidQuery,omitempty"`
 	// Max number of records to return.
 	Limit *int `json:"limit,omitempty"`
 }
 
 func (params *ListServiceParams) SetPageSize(PageSize int) *ListServiceParams {
 	params.PageSize = &PageSize
+	return params
+}
+func (params *ListServiceParams) SetFriendlyNameQuery(FriendlyNameQuery string) *ListServiceParams {
+	params.FriendlyNameQuery = &FriendlyNameQuery
+	return params
+}
+func (params *ListServiceParams) SetSenderSidQuery(SenderSidQuery string) *ListServiceParams {
+	params.SenderSidQuery = &SenderSidQuery
 	return params
 }
 func (params *ListServiceParams) SetLimit(Limit int) *ListServiceParams {
@@ -404,6 +416,12 @@ func (c *ApiService) PageService(params *ListServiceParams, pageToken, pageNumbe
 
 	if params != nil && params.PageSize != nil {
 		data.Set("PageSize", fmt.Sprint(*params.PageSize))
+	}
+	if params != nil && params.FriendlyNameQuery != nil {
+		data.Set("FriendlyNameQuery", *params.FriendlyNameQuery)
+	}
+	if params != nil && params.SenderSidQuery != nil {
+		data.Set("SenderSidQuery", *params.SenderSidQuery)
 	}
 
 	if pageToken != "" {
@@ -439,6 +457,12 @@ func (c *ApiService) PageServiceWithMetadata(params *ListServiceParams, pageToke
 
 	if params != nil && params.PageSize != nil {
 		data.Set("PageSize", fmt.Sprint(*params.PageSize))
+	}
+	if params != nil && params.FriendlyNameQuery != nil {
+		data.Set("FriendlyNameQuery", *params.FriendlyNameQuery)
+	}
+	if params != nil && params.SenderSidQuery != nil {
+		data.Set("SenderSidQuery", *params.SenderSidQuery)
 	}
 
 	if pageToken != "" {

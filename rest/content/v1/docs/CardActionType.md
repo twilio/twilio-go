@@ -12,6 +12,9 @@ Name | Type | Notes
 **PIX** | string | (value: `"PIX"`)
 **BOLETO** | string | (value: `"BOLETO"`)
 **PAYMENT_LINK** | string | (value: `"PAYMENT_LINK"`)
+**REQUEST_LOCATION** | string | (value: `"REQUEST_LOCATION"`)
+**VIEW_LOCATION** | string | (value: `"VIEW_LOCATION"`)
+**CALENDAR_EVENT** | string | (value: `"CALENDAR_EVENT"`)
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

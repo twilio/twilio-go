@@ -16,11 +16,11 @@ package openapi
 
 // AccountsV1MessagingSmsPumpingProtection struct for AccountsV1MessagingSmsPumpingProtection
 type AccountsV1MessagingSmsPumpingProtection struct {
-	// Protection mode for SMS pumping protection (basic or advanced).
+	// Protection mode for SMS pumping protection (sms-pumping-protection or disabled).
 	ProtectionMode *string `json:"protection_mode,omitempty"`
-	// Required when protection_mode is \"advanced\". Default SMS pumping protection level. Note: disable is NOT allowed for default protection level. Options: low, medium, high. Must be omitted when protection_mode is \"basic\".
+	// Required when protection_mode is \"sms-pumping-protection\". Default SMS pumping protection level. Options: low, medium, high. Must be omitted when protection_mode is \"disabled\".
 	DefaultProtectionLevel *string `json:"default_protection_level,omitempty"`
-	// Required when protection_mode is \"advanced\". Message intent/purpose for SMS pumping protection. Example: otp, marketing, etc. Options: otp, notifications, fraud, security, customercare, delivery, education, events, polling, announcement, marketing, ai_classification. Must be omitted when protection_mode is \"basic\".
+	// Required when protection_mode is \"sms-pumping-protection\". Message intent/purpose for SMS pumping protection. Example: otp, marketing, etc. Options: otp, notifications, fraud, security, customercare, delivery, education, events, polling, announcement, marketing, ai_classification. Must be omitted when protection_mode is \"disabled\".
 	MessageIntent                  *string                                                                `json:"message_intent,omitempty"`
 	CountrySpecificProtectionLevel *AccountsV1MessagingSmsPumpingProtectionCountrySpecificProtectionLevel `json:"country_specific_protection_level,omitempty"`
 }
