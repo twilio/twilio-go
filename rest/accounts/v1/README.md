@@ -49,6 +49,8 @@ Class | Method | HTTP request | Description
 *CredentialsPublicKeysApi* | [**UpdateCredentialPublicKey**](docs/CredentialsPublicKeysApi.md#updatecredentialpublickey) | **Post** /v1/Credentials/PublicKeys/{Sid} | Modify the properties of a given Account
 *MessagingGeoPermissionsApi* | [**FetchMessagingGeopermissions**](docs/MessagingGeoPermissionsApi.md#fetchmessaginggeopermissions) | **Get** /v1/Messaging/GeoPermissions | 
 *MessagingGeoPermissionsApi* | [**UpdateMessagingGeopermissions**](docs/MessagingGeoPermissionsApi.md#updatemessaginggeopermissions) | **Patch** /v1/Messaging/GeoPermissions | 
+*MessagingGeoPermissionsInheritanceApi* | [**FetchMessagingGeopermissionsInheritance**](docs/MessagingGeoPermissionsInheritanceApi.md#fetchmessaginggeopermissionsinheritance) | **Get** /v1/Messaging/GeoPermissions/Inheritance | Fetch SMS Geo Permissions inheritance
+*MessagingGeoPermissionsInheritanceApi* | [**UpdateMessagingGeopermissionsInheritance**](docs/MessagingGeoPermissionsInheritanceApi.md#updatemessaginggeopermissionsinheritance) | **Put** /v1/Messaging/GeoPermissions/Inheritance | Update SMS Geo Permissions inheritance
 *MessagingSmsPumpingProtectionApi* | [**FetchMessagingSmsPumpingProtection**](docs/MessagingSmsPumpingProtectionApi.md#fetchmessagingsmspumpingprotection) | **Get** /v1/Messaging/SmsPumpingProtection | 
 *MessagingSmsPumpingProtectionApi* | [**UpdateMessagingSmsPumpingProtection**](docs/MessagingSmsPumpingProtectionApi.md#updatemessagingsmspumpingprotection) | **Post** /v1/Messaging/SmsPumpingProtection | 
 *SafeListNumbersApi* | [**CreateSafelist**](docs/SafeListNumbersApi.md#createsafelist) | **Post** /v1/SafeList/Numbers | Add a new phone number or phone number 1k prefix to SafeList.
@@ -59,26 +61,33 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [AccountsV1BulkContacts](docs/AccountsV1BulkContacts.md)
- - [AccountPermission](docs/AccountPermission.md)
- - [AccountsV1ComplianceSignalsCheckSignalsQuietHoursLocation](docs/AccountsV1ComplianceSignalsCheckSignalsQuietHoursLocation.md)
- - [AccountsV1MessagingGeopermissions](docs/AccountsV1MessagingGeopermissions.md)
+ - [AccountsV1BlockList](docs/AccountsV1BlockList.md)
  - [ListCredentialPublicKeyResponse](docs/ListCredentialPublicKeyResponse.md)
- - [AccountsV1ComplianceSignalsCheck](docs/AccountsV1ComplianceSignalsCheck.md)
- - [AccountsV1SecondaryAuthToken](docs/AccountsV1SecondaryAuthToken.md)
- - [AccountsV1AuthTokenPromotion](docs/AccountsV1AuthTokenPromotion.md)
- - [AccountsV1CredentialPublicKey](docs/AccountsV1CredentialPublicKey.md)
+ - [AccountsV1MessagingGeopermissionsInheritance](docs/AccountsV1MessagingGeopermissionsInheritance.md)
+ - [UpdateMessagingGeopermissionsInheritanceRequest](docs/UpdateMessagingGeopermissionsInheritanceRequest.md)
  - [AccountsV1Safelist](docs/AccountsV1Safelist.md)
- - [AccountsV1ComplianceSignalsCheckSignalsQuietHoursSendingWindow](docs/AccountsV1ComplianceSignalsCheckSignalsQuietHoursSendingWindow.md)
  - [AccountsV1BulkConsents](docs/AccountsV1BulkConsents.md)
  - [AccountsV1MessagingSmsPumpingProtectionCountrySpecificProtectionLevel](docs/AccountsV1MessagingSmsPumpingProtectionCountrySpecificProtectionLevel.md)
- - [ListCredentialAwsResponse](docs/ListCredentialAwsResponse.md)
  - [AccountsV1ComplianceSignalsCheckSignalsQuietHours](docs/AccountsV1ComplianceSignalsCheckSignalsQuietHours.md)
  - [CreateComplianceSignalsCheckRequest](docs/CreateComplianceSignalsCheckRequest.md)
  - [PermissionWithSidOnly](docs/PermissionWithSidOnly.md)
- - [AccountsV1ComplianceSignalsCheckProblem](docs/AccountsV1ComplianceSignalsCheckProblem.md)
+ - [AccountsV1BlockListError](docs/AccountsV1BlockListError.md)
+ - [AccountsV1BlockListNetwork](docs/AccountsV1BlockListNetwork.md)
  - [Permission](docs/Permission.md)
  - [AccountsV1ComplianceSignalsCheckSignals](docs/AccountsV1ComplianceSignalsCheckSignals.md)
+ - [AccountsV1BlockListNetworkCatalog](docs/AccountsV1BlockListNetworkCatalog.md)
  - [AccountsV1CredentialAws](docs/AccountsV1CredentialAws.md)
+ - [AccountPermission](docs/AccountPermission.md)
+ - [AccountsV1ComplianceSignalsCheckSignalsQuietHoursLocation](docs/AccountsV1ComplianceSignalsCheckSignalsQuietHoursLocation.md)
+ - [AccountsV1MessagingGeopermissions](docs/AccountsV1MessagingGeopermissions.md)
+ - [AccountsV1ComplianceSignalsCheck](docs/AccountsV1ComplianceSignalsCheck.md)
+ - [AccountsV1SecondaryAuthToken](docs/AccountsV1SecondaryAuthToken.md)
+ - [AccountsV1AuthTokenPromotion](docs/AccountsV1AuthTokenPromotion.md)
+ - [AccountsV1BlockListMeta](docs/AccountsV1BlockListMeta.md)
+ - [AccountsV1CredentialPublicKey](docs/AccountsV1CredentialPublicKey.md)
+ - [AccountsV1ComplianceSignalsCheckSignalsQuietHoursSendingWindow](docs/AccountsV1ComplianceSignalsCheckSignalsQuietHoursSendingWindow.md)
+ - [ListCredentialAwsResponse](docs/ListCredentialAwsResponse.md)
+ - [AccountsV1ComplianceSignalsCheckProblem](docs/AccountsV1ComplianceSignalsCheckProblem.md)
  - [AccountsV1MessagingSmsPumpingProtection](docs/AccountsV1MessagingSmsPumpingProtection.md)
  - [ListCredentialAwsResponseMeta](docs/ListCredentialAwsResponseMeta.md)
 

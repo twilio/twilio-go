@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **StatusCallbacks** | Pointer to [**[]UpdateConfigurationRequestStatusCallbacks**](UpdateConfigurationRequestStatusCallbacks.md) |  |
 **IntelligenceConfigurationIds** | Pointer to **[]string** | A list of Conversational Intelligence configuration IDs. |
 **MemoryExtractionEnabled** | Pointer to **bool** | Whether memory extraction is enabled for conversations under this configuration. |
+**RedactionConfigurationId** | Pointer to **string** | The ID of the redaction configuration applied to communications in this configuration's conversations. |
 **ConversationsV1Bridge** | Pointer to [**PatchConfigurationRequestConversationsV1Bridge**](PatchConfigurationRequestConversationsV1Bridge.md) |  |
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

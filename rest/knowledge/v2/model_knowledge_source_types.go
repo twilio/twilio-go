@@ -29,7 +29,8 @@ type KnowledgeSourceTypes struct {
 	// Frequency of re-crawling the website for updated content
 	CrawlPeriod string `json:"crawlPeriod,omitempty"`
 	// Processing errors encountered during web crawling, grouped by title. Array of error groups, where each group has a title and list of error instances. Only present when crawl errors occurred.
-	Errors []KnowledgeErrorGroup `json:"errors,omitempty"`
+	Errors     []KnowledgeErrorGroup `json:"errors,omitempty"`
+	UrlFilters *WebUrlFilters        `json:"urlFilters,omitempty"`
 	// Name of the file to be uploaded
 	FileName string `json:"fileName"`
 	// Expected size of the file in bytes

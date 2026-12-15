@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **TwilioCarousel** | Pointer to [**TwilioCarousel**](TwilioCarousel.md) |  |
 **TwilioFlows** | Pointer to [**TwilioFlows**](TwilioFlows.md) |  |
 **TwilioSchedule** | Pointer to [**TwilioSchedule**](TwilioSchedule.md) |  |
+**TwilioPay** | Pointer to [**TwilioPay**](TwilioPay.md) |  |
 **WhatsappCard** | Pointer to [**WhatsappCard**](WhatsappCard.md) |  |
 **WhatsappAuthentication** | Pointer to [**WhatsappAuthentication**](WhatsappAuthentication.md) |  |
 **WhatsappFlows** | Pointer to [**WhatsappFlows**](WhatsappFlows.md) |  |

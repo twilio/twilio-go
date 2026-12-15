@@ -65,6 +65,7 @@ Class | Method | HTTP request | Description
  - [DefaultConfigurationRequest](docs/DefaultConfigurationRequest.md)
  - [VoiceV2PaginatedConfigurationResponseMeta](docs/VoiceV2PaginatedConfigurationResponseMeta.md)
  - [VoiceV2Configuration](docs/VoiceV2Configuration.md)
+ - [VoiceV2MediaTransformation](docs/VoiceV2MediaTransformation.md)
  - [VoiceV2PaginatedRecordingConfigurationResponse](docs/VoiceV2PaginatedRecordingConfigurationResponse.md)
  - [VoiceV2TwilioServiceErrorResponse](docs/VoiceV2TwilioServiceErrorResponse.md)
  - [VoiceV2Feature](docs/VoiceV2Feature.md)

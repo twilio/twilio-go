@@ -23,4 +23,6 @@ type VoiceV2Configuration struct {
 	ConferenceRecordingStatusCallback *VoiceV2StatusCallback    `json:"conferenceRecordingStatusCallback,omitempty"`
 	// The features to apply to this recording.
 	Features *[]VoiceV2Feature `json:"features,omitempty"`
+	// The media transformations to apply to this recording.
+	MediaTransformations *[]VoiceV2MediaTransformation `json:"mediaTransformations,omitempty"`
 }

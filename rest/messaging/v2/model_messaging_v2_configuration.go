@@ -26,4 +26,6 @@ type MessagingV2Configuration struct {
 	VoiceApplicationSid *string `json:"voice_application_sid,omitempty"`
 	// The account type for ISV Account Type Migration. Set to 'ISV' or 'ISVSubAccount' to configure, empty string to clear, or omit to preserve the existing value.
 	AccountType *string `json:"account_type,omitempty"`
+	// A user access token for the sender. Write-only; it is never returned in responses.
+	UserAccessToken *string `json:"user_access_token,omitempty"`
 }

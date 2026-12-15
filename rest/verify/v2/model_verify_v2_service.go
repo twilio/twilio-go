@@ -45,10 +45,11 @@ type VerifyV2Service struct {
 	// Configurations for the Push factors (channel) created under this Service.
 	Push *interface{} `json:"push,omitempty"`
 	// Configurations for the TOTP factors (channel) created under this Service.
-	Totp               *interface{} `json:"totp,omitempty"`
-	DefaultTemplateSid *string      `json:"default_template_sid,omitempty"`
-	Whatsapp           *interface{} `json:"whatsapp,omitempty"`
-	Passkeys           *interface{} `json:"passkeys,omitempty"`
+	Totp               *interface{}          `json:"totp,omitempty"`
+	DefaultTemplateSid *string               `json:"default_template_sid,omitempty"`
+	Whatsapp           *interface{}          `json:"whatsapp,omitempty"`
+	Passkeys           *interface{}          `json:"passkeys,omitempty"`
+	Email              *VerifyV2ServiceEmail `json:"email,omitempty"`
 	// Whether to allow verifications from the service to reach the stream-events sinks if configured
 	VerifyEventSubscriptionEnabled *bool `json:"verify_event_subscription_enabled,omitempty"`
 	// The date and time in GMT when the resource was created specified in [RFC 2822](https://www.ietf.org/rfc/rfc2822.txt) format.

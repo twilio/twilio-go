@@ -76,6 +76,12 @@ type CreateServiceParams struct {
 	PasskeysDiscoverableCredentials *string `json:"Passkeys.DiscoverableCredentials,omitempty"`
 	// The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
 	PasskeysUserVerification *string `json:"Passkeys.UserVerification,omitempty"`
+	// The email address to use as the sender of Verify emails for the service.
+	EmailFrom *string `json:"Email.From,omitempty"`
+	// The name to display as the sender of Verify emails for the service.
+	EmailFromName *string `json:"Email.FromName,omitempty"`
+	// The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
+	EmailTemplateId *string `json:"Email.TemplateId,omitempty"`
 	// Whether to allow verifications from the service to reach the stream-events sinks if configured
 	VerifyEventSubscriptionEnabled *bool `json:"VerifyEventSubscriptionEnabled,omitempty"`
 }
@@ -180,6 +186,18 @@ func (params *CreateServiceParams) SetPasskeysUserVerification(PasskeysUserVerif
 	params.PasskeysUserVerification = &PasskeysUserVerification
 	return params
 }
+func (params *CreateServiceParams) SetEmailFrom(EmailFrom string) *CreateServiceParams {
+	params.EmailFrom = &EmailFrom
+	return params
+}
+func (params *CreateServiceParams) SetEmailFromName(EmailFromName string) *CreateServiceParams {
+	params.EmailFromName = &EmailFromName
+	return params
+}
+func (params *CreateServiceParams) SetEmailTemplateId(EmailTemplateId string) *CreateServiceParams {
+	params.EmailTemplateId = &EmailTemplateId
+	return params
+}
 func (params *CreateServiceParams) SetVerifyEventSubscriptionEnabled(VerifyEventSubscriptionEnabled bool) *CreateServiceParams {
 	params.VerifyEventSubscriptionEnabled = &VerifyEventSubscriptionEnabled
 	return params
@@ -268,6 +286,15 @@ func (c *ApiService) CreateService(params *CreateServiceParams) (*VerifyV2Servic
 	}
 	if params != nil && params.PasskeysUserVerification != nil {
 		data.Set("Passkeys.UserVerification", *params.PasskeysUserVerification)
+	}
+	if params != nil && params.EmailFrom != nil {
+		data.Set("Email.From", *params.EmailFrom)
+	}
+	if params != nil && params.EmailFromName != nil {
+		data.Set("Email.FromName", *params.EmailFromName)
+	}
+	if params != nil && params.EmailTemplateId != nil {
+		data.Set("Email.TemplateId", *params.EmailTemplateId)
 	}
 	if params != nil && params.VerifyEventSubscriptionEnabled != nil {
 		data.Set("VerifyEventSubscriptionEnabled", fmt.Sprint(*params.VerifyEventSubscriptionEnabled))
@@ -371,6 +398,15 @@ func (c *ApiService) CreateServiceWithMetadata(params *CreateServiceParams) (*me
 	}
 	if params != nil && params.PasskeysUserVerification != nil {
 		data.Set("Passkeys.UserVerification", *params.PasskeysUserVerification)
+	}
+	if params != nil && params.EmailFrom != nil {
+		data.Set("Email.From", *params.EmailFrom)
+	}
+	if params != nil && params.EmailFromName != nil {
+		data.Set("Email.FromName", *params.EmailFromName)
+	}
+	if params != nil && params.EmailTemplateId != nil {
+		data.Set("Email.TemplateId", *params.EmailTemplateId)
 	}
 	if params != nil && params.VerifyEventSubscriptionEnabled != nil {
 		data.Set("VerifyEventSubscriptionEnabled", fmt.Sprint(*params.VerifyEventSubscriptionEnabled))
@@ -782,6 +818,12 @@ type UpdateServiceParams struct {
 	PasskeysDiscoverableCredentials *string `json:"Passkeys.DiscoverableCredentials,omitempty"`
 	// The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
 	PasskeysUserVerification *string `json:"Passkeys.UserVerification,omitempty"`
+	// The email address to use as the sender of Verify emails for the service.
+	EmailFrom *string `json:"Email.From,omitempty"`
+	// The name to display as the sender of Verify emails for the service.
+	EmailFromName *string `json:"Email.FromName,omitempty"`
+	// The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
+	EmailTemplateId *string `json:"Email.TemplateId,omitempty"`
 	// Whether to allow verifications from the service to reach the stream-events sinks if configured
 	VerifyEventSubscriptionEnabled *bool `json:"VerifyEventSubscriptionEnabled,omitempty"`
 }
@@ -886,6 +928,18 @@ func (params *UpdateServiceParams) SetPasskeysUserVerification(PasskeysUserVerif
 	params.PasskeysUserVerification = &PasskeysUserVerification
 	return params
 }
+func (params *UpdateServiceParams) SetEmailFrom(EmailFrom string) *UpdateServiceParams {
+	params.EmailFrom = &EmailFrom
+	return params
+}
+func (params *UpdateServiceParams) SetEmailFromName(EmailFromName string) *UpdateServiceParams {
+	params.EmailFromName = &EmailFromName
+	return params
+}
+func (params *UpdateServiceParams) SetEmailTemplateId(EmailTemplateId string) *UpdateServiceParams {
+	params.EmailTemplateId = &EmailTemplateId
+	return params
+}
 func (params *UpdateServiceParams) SetVerifyEventSubscriptionEnabled(VerifyEventSubscriptionEnabled bool) *UpdateServiceParams {
 	params.VerifyEventSubscriptionEnabled = &VerifyEventSubscriptionEnabled
 	return params
@@ -975,6 +1029,15 @@ func (c *ApiService) UpdateService(Sid string, params *UpdateServiceParams) (*Ve
 	}
 	if params != nil && params.PasskeysUserVerification != nil {
 		data.Set("Passkeys.UserVerification", *params.PasskeysUserVerification)
+	}
+	if params != nil && params.EmailFrom != nil {
+		data.Set("Email.From", *params.EmailFrom)
+	}
+	if params != nil && params.EmailFromName != nil {
+		data.Set("Email.FromName", *params.EmailFromName)
+	}
+	if params != nil && params.EmailTemplateId != nil {
+		data.Set("Email.TemplateId", *params.EmailTemplateId)
 	}
 	if params != nil && params.VerifyEventSubscriptionEnabled != nil {
 		data.Set("VerifyEventSubscriptionEnabled", fmt.Sprint(*params.VerifyEventSubscriptionEnabled))
@@ -1079,6 +1142,15 @@ func (c *ApiService) UpdateServiceWithMetadata(Sid string, params *UpdateService
 	}
 	if params != nil && params.PasskeysUserVerification != nil {
 		data.Set("Passkeys.UserVerification", *params.PasskeysUserVerification)
+	}
+	if params != nil && params.EmailFrom != nil {
+		data.Set("Email.From", *params.EmailFrom)
+	}
+	if params != nil && params.EmailFromName != nil {
+		data.Set("Email.FromName", *params.EmailFromName)
+	}
+	if params != nil && params.EmailTemplateId != nil {
+		data.Set("Email.TemplateId", *params.EmailTemplateId)
 	}
 	if params != nil && params.VerifyEventSubscriptionEnabled != nil {
 		data.Set("VerifyEventSubscriptionEnabled", fmt.Sprint(*params.VerifyEventSubscriptionEnabled))

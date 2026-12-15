@@ -73,6 +73,7 @@ Class | Method | HTTP request | Description
  - [KnowledgeBaseList](docs/KnowledgeBaseList.md)
  - [ListKnowledgeResponse](docs/ListKnowledgeResponse.md)
  - [KnowledgeBaseCore](docs/KnowledgeBaseCore.md)
+ - [WebUrlFilters](docs/WebUrlFilters.md)
  - [UpdateKnowledgeBaseResponse](docs/UpdateKnowledgeBaseResponse.md)
  - [OperationResultResourceId](docs/OperationResultResourceId.md)
  - [WebSourceDetails](docs/WebSourceDetails.md)
