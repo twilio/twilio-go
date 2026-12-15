@@ -56,6 +56,9 @@ Name | Type | Description
 **PasskeysAuthenticatorAttachment** | **string** | The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
 **PasskeysDiscoverableCredentials** | **string** | Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
 **PasskeysUserVerification** | **string** | The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+**EmailFrom** | **string** | The email address to use as the sender of Verify emails for the service.
+**EmailFromName** | **string** | The name to display as the sender of Verify emails for the service.
+**EmailTemplateId** | **string** | The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
 **VerifyEventSubscriptionEnabled** | **bool** | Whether to allow verifications from the service to reach the stream-events sinks if configured
 
 ### Return type
@@ -248,6 +251,9 @@ Name | Type | Description
 **PasskeysAuthenticatorAttachment** | **string** | The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
 **PasskeysDiscoverableCredentials** | **string** | Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
 **PasskeysUserVerification** | **string** | The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+**EmailFrom** | **string** | The email address to use as the sender of Verify emails for the service.
+**EmailFromName** | **string** | The name to display as the sender of Verify emails for the service.
+**EmailTemplateId** | **string** | The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
 **VerifyEventSubscriptionEnabled** | **bool** | Whether to allow verifications from the service to reach the stream-events sinks if configured
 
 ### Return type

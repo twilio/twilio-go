@@ -45,6 +45,8 @@ Class | Method | HTTP request | Description
 *ServicesApi* | [**UpdateService**](docs/ServicesApi.md#updateservice) | **Post** /v2/Services/{Sid} | Update a specific Verification Service.
 *ServicesAccessTokensApi* | [**CreateAccessToken**](docs/ServicesAccessTokensApi.md#createaccesstoken) | **Post** /v2/Services/{ServiceSid}/AccessTokens | Create a new enrollment Access Token for the Entity
 *ServicesAccessTokensApi* | [**FetchAccessToken**](docs/ServicesAccessTokensApi.md#fetchaccesstoken) | **Get** /v2/Services/{ServiceSid}/AccessTokens/{Sid} | Fetch an Access Token for the Entity
+*ServicesAitProtectionApi* | [**FetchAitProtection**](docs/ServicesAitProtectionApi.md#fetchaitprotection) | **Get** /v2/Services/{ServiceSid}/AitProtection/{Channel} | Fetch the AIT Protection configuration of a channel of the service.
+*ServicesAitProtectionApi* | [**UpdateAitProtection**](docs/ServicesAitProtectionApi.md#updateaitprotection) | **Put** /v2/Services/{ServiceSid}/AitProtection/{Channel} | Replace the AIT Protection configuration of a channel of the service.
 *ServicesEntitiesApi* | [**CreateEntity**](docs/ServicesEntitiesApi.md#createentity) | **Post** /v2/Services/{ServiceSid}/Entities | Create a new Entity for the Service
 *ServicesEntitiesApi* | [**DeleteEntity**](docs/ServicesEntitiesApi.md#deleteentity) | **Delete** /v2/Services/{ServiceSid}/Entities/{Identity} | Delete a specific Entity.
 *ServicesEntitiesApi* | [**FetchEntity**](docs/ServicesEntitiesApi.md#fetchentity) | **Get** /v2/Services/{ServiceSid}/Entities/{Identity} | Fetch a specific Entity.
@@ -109,6 +111,7 @@ Class | Method | HTTP request | Description
  - [ApprovePasskeysChallengeRequest](docs/ApprovePasskeysChallengeRequest.md)
  - [ListEntityResponse](docs/ListEntityResponse.md)
  - [ListWebhookResponse](docs/ListWebhookResponse.md)
+ - [VerifyV2AitProtection](docs/VerifyV2AitProtection.md)
  - [ListRateLimitResponse](docs/ListRateLimitResponse.md)
  - [ListFactorResponse](docs/ListFactorResponse.md)
  - [ListVerificationTemplateResponse](docs/ListVerificationTemplateResponse.md)
@@ -125,6 +128,7 @@ Class | Method | HTTP request | Description
  - [VerifyV2NewFactor](docs/VerifyV2NewFactor.md)
  - [CreateChallengePasskeysResponse](docs/CreateChallengePasskeysResponse.md)
  - [ApprovePasskeysChallengeRequestResponse](docs/ApprovePasskeysChallengeRequestResponse.md)
+ - [VerifyV2ServiceEmail](docs/VerifyV2ServiceEmail.md)
  - [CreateNewPasskeysFactorRequestConfigRelyingParty](docs/CreateNewPasskeysFactorRequestConfigRelyingParty.md)
  - [VerifyV2VerificationAttemptsSummary](docs/VerifyV2VerificationAttemptsSummary.md)
  - [VerifyV2Verification](docs/VerifyV2Verification.md)

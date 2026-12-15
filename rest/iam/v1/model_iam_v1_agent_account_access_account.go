@@ -23,7 +23,7 @@ type IamV1AgentAccountAccessAccount struct {
 	AccountSid string `json:"account_sid"`
 	// The account's friendly name. Null when it could not be read.
 	FriendlyName *string `json:"friendly_name,omitempty"`
-	// Whether the account is a subaccount of another. The chosen accounts are main accounts, so this is ACCOUNT. Null when it could not be read.
+	// Whether the account is a subaccount of another, ACCOUNT for a main account and SUBACCOUNT for a subaccount. Null when it could not be read.
 	AccountType *string `json:"account_type,omitempty"`
 	// The name of the user who added the account to the selection, looked up when the selection is read. Null for an account chosen before this was recorded, or when the name could not be looked up.
 	AddedBy *string `json:"added_by,omitempty"`

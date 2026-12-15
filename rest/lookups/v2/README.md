@@ -32,6 +32,10 @@ All URIs are relative to *https://lookups.twilio.com*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *BatchQueryApi* | [**CreateBulkLookup**](docs/BatchQueryApi.md#createbulklookup) | **Post** /v2/batch/query | In Request Bulk
+*JobsApi* | [**CreateLookupBulkJob**](docs/JobsApi.md#createlookupbulkjob) | **Post** /v2/Jobs | 
+*JobsApi* | [**FetchLookupBulkJob**](docs/JobsApi.md#fetchlookupbulkjob) | **Get** /v2/Jobs/{JobSid} | 
+*JobsApi* | [**ListLookupBulkJobs**](docs/JobsApi.md#listlookupbulkjobs) | **Get** /v2/Jobs | 
+*JobsStopApi* | [**PatchLookupBulkJob**](docs/JobsStopApi.md#patchlookupbulkjob) | **Patch** /v2/Jobs/{JobSid}/stop | 
 *PhoneNumbersApi* | [**FetchPhoneNumber**](docs/PhoneNumbersApi.md#fetchphonenumber) | **Get** /v2/PhoneNumbers/{PhoneNumber} | Full API documentation: https://www.twilio.com/docs/lookup/v2-api
 *PhoneNumbersOverridesApi* | [**CreateLookupPhoneNumberOverrides**](docs/PhoneNumbersOverridesApi.md#createlookupphonenumberoverrides) | **Post** /v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field} | Create Override for a Phone Number for a specific field
 *PhoneNumbersOverridesApi* | [**DeleteLookupPhoneNumberOverrides**](docs/PhoneNumbersOverridesApi.md#deletelookupphonenumberoverrides) | **Delete** /v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field} | Delete an Override for a Phone Number for a specific field
@@ -47,6 +51,7 @@ Class | Method | HTTP request | Description
 
  - [LastSimSwapInfo](docs/LastSimSwapInfo.md)
  - [RateLimitRequest](docs/RateLimitRequest.md)
+ - [ListLookupBulkJobsResponseMetadata](docs/ListLookupBulkJobsResponseMetadata.md)
  - [RateLimitResponse](docs/RateLimitResponse.md)
  - [LineStatusInfo](docs/LineStatusInfo.md)
  - [RateLimitListResponse](docs/RateLimitListResponse.md)
@@ -65,6 +70,7 @@ Class | Method | HTTP request | Description
  - [LookupQueryResponse](docs/LookupQueryResponse.md)
  - [LookupResponse](docs/LookupResponse.md)
  - [RiskParameters](docs/RiskParameters.md)
+ - [ListLookupBulkJobsResponse](docs/ListLookupBulkJobsResponse.md)
  - [SmsPumpingRiskInfo](docs/SmsPumpingRiskInfo.md)
  - [LookupJobResponse](docs/LookupJobResponse.md)
  - [LookupJobRequest](docs/LookupJobRequest.md)

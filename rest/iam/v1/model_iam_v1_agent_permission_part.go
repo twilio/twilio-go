@@ -16,7 +16,9 @@ package openapi
 
 // IamV1AgentPermissionPart One part of an organization's agent permissions.
 type IamV1AgentPermissionPart struct {
-	Mode string `json:"mode"`
+	// The route category of the part's context in the category, for example ACCOUNT_MCP, ORGANIZATION_MCP, USER_MCP or ACCOUNT_CLI. Set in a response, null when the service that answered does not return it yet, and ignored in a request.
+	RouteCategory *string `json:"route_category,omitempty"`
+	Mode          string  `json:"mode"`
 	// The selected permissions, as /namespace/product/name/action, at most 2000. Required and not empty for SPECIFIC, empty or absent for the other modes.
 	Permissions *[]string `json:"permissions,omitempty"`
 }

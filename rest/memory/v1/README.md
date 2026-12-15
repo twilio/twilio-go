@@ -82,6 +82,7 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [DeleteProfileIdentifierResponse](docs/DeleteProfileIdentifierResponse.md)
+ - [CreateEntityTypeInput](docs/CreateEntityTypeInput.md)
  - [Entity](docs/Entity.md)
  - [MemoryRetrievalResponse](docs/MemoryRetrievalResponse.md)
  - [Meta](docs/Meta.md)
@@ -135,7 +136,9 @@ Class | Method | HTTP request | Description
  - [TraitGroup](docs/TraitGroup.md)
  - [DataMappingFromIngress](docs/DataMappingFromIngress.md)
  - [OperationStatus](docs/OperationStatus.md)
+ - [EntityPropertyDefinition](docs/EntityPropertyDefinition.md)
  - [PatchProfileObservationResponse](docs/PatchProfileObservationResponse.md)
+ - [EntityKeyDefinition](docs/EntityKeyDefinition.md)
  - [ParticipantType](docs/ParticipantType.md)
  - [ObservationExtractionStrategy](docs/ObservationExtractionStrategy.md)
  - [Communication](docs/Communication.md)
@@ -172,6 +175,8 @@ Class | Method | HTTP request | Description
  - [PatchProfileConversationSummaryResponse](docs/PatchProfileConversationSummaryResponse.md)
  - [ObservationInfo](docs/ObservationInfo.md)
  - [BulkOperationCreatedResponse](docs/BulkOperationCreatedResponse.md)
+ - [EntityTypeList](docs/EntityTypeList.md)
+ - [EntityTypeCore](docs/EntityTypeCore.md)
  - [TraitDefinition](docs/TraitDefinition.md)
  - [OperationPayloadBase](docs/OperationPayloadBase.md)
  - [PatchProfileTraitsResponse](docs/PatchProfileTraitsResponse.md)
@@ -183,6 +188,7 @@ Class | Method | HTTP request | Description
  - [CreateProfilesLookupResponse](docs/CreateProfilesLookupResponse.md)
  - [CreateStoreResponse](docs/CreateStoreResponse.md)
  - [ValidationRule](docs/ValidationRule.md)
+ - [EntityType](docs/EntityType.md)
  - [ListTraitGroupsResponse](docs/ListTraitGroupsResponse.md)
  - [BaseOperationPayload](docs/BaseOperationPayload.md)
  - [CreateDataMappingInput](docs/CreateDataMappingInput.md)
@@ -219,6 +225,7 @@ Class | Method | HTTP request | Description
  - [EntityPatch](docs/EntityPatch.md)
  - [ListProfileIdentifiersResponse](docs/ListProfileIdentifiersResponse.md)
  - [TraitGroupCore](docs/TraitGroupCore.md)
+ - [EntityValidationRule](docs/EntityValidationRule.md)
  - [RecallObservationInfo](docs/RecallObservationInfo.md)
 
 

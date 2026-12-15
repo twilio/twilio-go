@@ -16,8 +16,8 @@ package openapi
 
 // IamV1AgentAccountAccessRequest Which accounts a category's agents may reach. The mode and the list must agree.
 type IamV1AgentAccountAccessRequest struct {
-	// ALL_ACCOUNTS, every account and subaccount of the organization, including ones created later. SPECIFIC_ACCOUNTS, only the accounts in accountSids and their subaccounts. A chosen account covers its subaccounts, so a subaccount is not listed.
+	// ALL_ACCOUNTS, every account and subaccount of the organization, including ones created later. SPECIFIC_ACCOUNTS, only the accounts in accountSids. Each account is chosen by itself, so choosing a main account does not choose its subaccounts, and choosing a subaccount does not choose its parent.
 	Mode string `json:"mode"`
-	// The main accounts, from 1 to 20. A subaccount is a 400, choose its parent. Replaces the saved list. Required and not empty for SPECIFIC_ACCOUNTS (to take the limit off, send ALL_ACCOUNTS), empty or absent for ALL_ACCOUNTS.
+	// The accounts, main or sub, from 1 to 100. A subaccount is chosen by itself. Replaces the saved list. Required and not empty for SPECIFIC_ACCOUNTS (to take the limit off, send ALL_ACCOUNTS), empty or absent for ALL_ACCOUNTS.
 	AccountSids []string `json:"accountSids,omitempty"`
 }
