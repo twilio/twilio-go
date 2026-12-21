@@ -340,3 +340,61 @@ func TestClient_SendRequestWithOAuth(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, http.StatusOK, resp.StatusCode)
 }
+
+type errorTransport struct {
+	payload string
+	calls   int
+	closed  int
+}
+
+func (tr *errorTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	tr.calls++
+	if req.Body != nil {
+		req.Body.Close()
+	}
+	return &http.Response{
+		StatusCode: http.StatusBadRequest,
+		Body:       &errorBody{Reader: strings.NewReader(tr.payload), transport: tr},
+	}, nil
+}
+
+type errorBody struct {
+	*strings.Reader
+	transport *errorTransport
+}
+
+func (b *errorBody) Close() error {
+	b.transport.closed++
+	return nil
+}
+
+func TestClient_SendRequestDecodesErrorOnce(t *testing.T) {
+	for _, tt := range []struct {
+		name    string
+		version string
+		payload string
+		want    error
+	}{
+		{"v1", "v1.0", `{"httpStatusCode":400,"code":42}`, &twilio.RestErrorV1{HttpStatusCode: 400, Code: 42}},
+		{"legacy", "", `{"status":400,"code":42}`, &twilio.TwilioRestError{Status: 400, Code: 42}},
+		// A string params field cannot decode into RestErrorV1, but is ignored by the legacy type.
+		{"fallback", "v1.0", `{"status":400,"code":42,"params":"other"}`, &twilio.TwilioRestError{Status: 400, Code: 42}},
+		{"malformed", "v1.0", "bad response", nil},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			tr := &errorTransport{payload: tt.payload}
+			client := NewClient("user", "pass")
+			client.HTTPClient = &http.Client{Transport: tr}
+			headers := map[string]interface{}{"X-Twilio-ApiVersion": tt.version}
+			resp, err := client.SendRequest(http.MethodPost, "https://example.com", url.Values{"Body": {"hello"}}, headers)
+			assert.Nil(t, resp)
+			if tt.want != nil {
+				assert.Equal(t, tt.want, err)
+			} else if assert.Error(t, err) {
+				assert.Contains(t, err.Error(), "HTTP error code: 400")
+			}
+			assert.Equal(t, 1, tr.calls)
+			assert.Equal(t, 1, tr.closed)
+		})
+	}
+}

@@ -102,30 +102,28 @@ func (c *Client) doWithErr(req *http.Request) (*http.Response, error) {
 
 	// Note that 3XX response codes are allowed for fetches
 	if res.StatusCode < 200 || res.StatusCode >= 400 {
-		// First try to decode as a RestErrorV1 (Twilio API Standards V1.0)
-		apiVersion := req.Header.Get("X-Twilio-ApiVersion")
-		if apiVersion == "v1.0" {
+		defer res.Body.Close()
+
+		// Try both error formats against the same response. Reissuing the
+		// request to read the body again could repeat a non-idempotent POST.
+		decoder := json.NewDecoder(res.Body)
+		if req.Header.Get("X-Twilio-ApiVersion") == "v1.0" {
+			var body json.RawMessage
+			if err := decoder.Decode(&body); err != nil {
+				return nil, errors.Wrap(err, "error decoding the response for an HTTP error code: "+strconv.Itoa(res.StatusCode))
+			}
 			v1Err := &RestErrorV1{}
-			if decodeErr := json.NewDecoder(res.Body).Decode(v1Err); decodeErr == nil {
-				// Successfully decoded as V1 error format
+			if err := json.Unmarshal(body, v1Err); err == nil {
 				return nil, v1Err
 			}
-			// Reset the response body reader for the next attempt
-			res.Body.Close()
-			res, err = client.Do(req)
-			if err != nil {
-				return nil, err
-			}
+			decoder = json.NewDecoder(bytes.NewReader(body))
 		}
 
-		// Fall back to legacy TwilioRestError format
-		err = &TwilioRestError{}
-		if decodeErr := json.NewDecoder(res.Body).Decode(err); decodeErr != nil {
-			err = errors.Wrap(decodeErr, "error decoding the response for an HTTP error code: "+strconv.Itoa(res.StatusCode))
-			return nil, err
+		legacyErr := &TwilioRestError{}
+		if err := decoder.Decode(legacyErr); err != nil {
+			return nil, errors.Wrap(err, "error decoding the response for an HTTP error code: "+strconv.Itoa(res.StatusCode))
 		}
-
-		return nil, err
+		return nil, legacyErr
 	}
 	return res, nil
 }
