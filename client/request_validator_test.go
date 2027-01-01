@@ -75,6 +75,13 @@ func TestRequestValidator_Validate(t *testing.T) {
 	})
 }
 
+func TestPortHandlingWithIPv6Literal(t *testing.T) {
+	assert.Equal(t, "https://[2001:db8::1]:443/webhook", addPort("https://[2001:db8::1]/webhook"))
+	assert.Equal(t, "http://[2001:db8::1]:80/webhook", addPort("http://[2001:db8::1]/webhook"))
+	assert.Equal(t, "https://[2001:db8::1]/webhook", removePort("https://[2001:db8::1]:443/webhook"))
+	assert.Equal(t, "https://example.com/webhook", removePort("https://example.com:443/webhook"))
+}
+
 func TestRequestValidator_ValidateBody(t *testing.T) {
 	t.Parallel()
 
