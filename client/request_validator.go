@@ -9,8 +9,10 @@ import (
 	"fmt"
 	"hash"
 	"log"
+	"net"
 	urllib "net/url"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -186,17 +188,7 @@ func updatePort(url string, newPort int) string {
 		return url
 	}
 
-	var newHost string
-	if len(parsed.Port()) == 0 {
-		// url didn't already have port, add it
-		newHost = fmt.Sprintf("%s:%d", parsed.Host, newPort)
-	} else {
-		// url already had port, grab just the host and add new port
-		oldHost := strings.Split(parsed.Host, ":")[0]
-		newHost = fmt.Sprintf("%s:%d", oldHost, newPort)
-	}
-
-	parsed.Host = newHost
+	parsed.Host = net.JoinHostPort(parsed.Hostname(), strconv.Itoa(newPort))
 	return parsed.String()
 }
 
@@ -210,7 +202,10 @@ func removePort(url string) string {
 		return url
 	}
 
-	newHost := strings.Split(parsed.Host, ":")[0]
-	parsed.Host = newHost
+	hostname := parsed.Hostname()
+	if strings.Contains(hostname, ":") {
+		hostname = "[" + hostname + "]"
+	}
+	parsed.Host = hostname
 	return parsed.String()
 }
